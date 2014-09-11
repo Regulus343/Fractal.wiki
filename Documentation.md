@@ -1,7 +1,7 @@
 Fractal
 =======
 
-**A simple, versatile CMS base for Laravel 4 which uses Twitter Bootstrap. [PRE ALPHA; Not Ready for Production Use]**
+**A simple, versatile CMS base for Laravel 4 which uses Twitter Bootstrap 3.**
 
 Fractal is a simple yet versative Admin/CMS base for Laravel 4. It is built to work with Twitter Bootstrap by default and can be completely customized to work how you, the developer, want it to. The core philosophy behind Fractal is:
 
@@ -9,7 +9,7 @@ Fractal is a simple yet versative Admin/CMS base for Laravel 4. It is built to w
 
 Fractal attempts not to lock you into a specific way of doing things whenever possible. You may define controllers additional to the core controllers, remove core controllers, or point the URI paths of core controllers to your own custom controllers. You may adjust the views location for all Fractal view files so you can completely customize the views, or you may simple edit `config/tables.php` to adjust the setup of the content display tables.
 
-You may use the menu to handle all Admin/CMS permissions (Fractal's own menu makes use of its "menu" and "menu_items" database tables for full and easy customization), or you may simply set your permissions in `config/config.php`. Fractal attempts to be authentication class agnostic so you may use the authentication class of your choice (although it does come preconfigured to use the "Identify" authentication package).
+You may use the menu to handle all Admin/CMS permissions (Fractal's own menu makes use of its "menu" and "menu_items" database tables for full and easy customization), or you may simply set your permissions in `config/config.php`. Fractal uses the "Identify" authorization package, but the goal is to eventually, as the CMS matures, decouple the authorization package from Fractal and make it authorization class agnostic.
 
 Some of the things you can do with Fractal:
 
@@ -19,7 +19,16 @@ Some of the things you can do with Fractal:
 - Manage website settings
 - Manage all menus via database, for both front-end website and admin/CMS area
 - Manage content pages for website
+	- Create as many separate content areas as you like
+	- Use the layout template system to re-use standardized and custom layouts across pages
+	- Re-use content areas across multiple pages
 - Manage files
+	- Upload files
+	- Resize images
+	- Create thumbnail images
+- Manage blog articles
+	- Make use of the same versatile content area system as content pages uses
+- Manage media items (images, video, audio, and more...)
 - Extra website settings management for developers
 - Build Twitter Bootstrap-enabled menu markup for views
 - Build an array of a menu which you can build custom markup for
@@ -27,6 +36,8 @@ Some of the things you can do with Fractal:
 - Easily add or remove controllers
 - Easily use custom views
 - Easily build forms (due to use of Formation package)
+
+**Please note that Fractal is still considered Alpha software.**
 
 ## Table of Contents
 
@@ -56,9 +67,7 @@ Now, all you have to do is register the service provider, set up Fractal's alias
 
 And add this to the `aliases` array:
 
-	'CMS' => 'Regulus\Fractal\Fractal',
-
-You may use 'Fractal', or another alias, but 'CMS' is recommended for the sake of simplicity.
+	'Fractal' => 'Regulus\Fractal\Fractal',
 
 **Run the install command:**
 
@@ -141,12 +150,12 @@ You may add additional controllers in the `controllers` array in `config.php`. U
 
 **Get Bootstrap-ready menu markup for a view:**
 
-	echo CMS::getMenuMarkup(); //get "Main" menu markup
+	echo Fractal::getMenuMarkup(); //get "Main" menu markup
 
-	echo CMS::getMenuMarkup('Main'); //get "Footer" menu markup
+	echo Fractal::getMenuMarkup('Footer'); //get "Footer" menu markup
 
 **Getting an array of menu items:**
 
-	$menu = CMS::getMenuArray(); //get "Main" menu array
+	$menu = Fractal::getMenuArray(); //get "Main" menu array
 
-	$menu = CMS::getMenuArray('Main'); //get "Footer" menu array
+	$menu = Fractal::getMenuArray('Footer'); //get "Footer" menu array
